@@ -1,0 +1,45 @@
+# Compilés OCaml
+*.cm*
+*.o
+*.a
+*.annot
+*.cmi
+*.cmo
+*.cmx
+*.cma
+*.cmxa
+*.cmt
+*.cmti
+*.exe
+*.byte
+*.native
+
+# Fichiers générés par Menhir et ocamllex
+parser.ml
+parser.mli
+lexer.ml
+
+# Dune build
+_build/
+*.install
+*.merlin
+*.merlin-expect
+*.opam-switch
+
+# Dune files backup
+*.swp
+*.swo
+
+# Test/Temp
+*.log
+*.output
+*.tmp
+*~
+
+# VSCode or other editors
+.vscode/
+*.code-workspace
+
+# Mac / Linux / Windows
+.DS_Store
+Thumbs.db
