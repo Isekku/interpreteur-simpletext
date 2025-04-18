@@ -18,10 +18,18 @@ type texte =
 
 type item = SingleItem of texte
 
-type suiteItem = SuiteItem of item * suiteItem | Item of item
+type suiteItem = 
+  | SuiteItem of item * suiteItem 
+  | Item of item
 
-type element = TitreH1 of texte | TitreH2 of texte | ElementTexte of texte | ElementSuiteItem of suiteItem
+type element = 
+  | TitreH1 of texte 
+  | TitreH2 of texte 
+  | ElementTexte of texte 
+  | ElementSuiteItem of suiteItem
 
-type corps = Corps of element * corps | CorpsElement of element
+type corps = 
+  | Corps of element * corps 
+  | CorpsElement of element
 
-type document = Document of corps * eof
+type document = Document of corps 
