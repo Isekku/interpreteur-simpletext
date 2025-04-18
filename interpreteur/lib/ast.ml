@@ -24,4 +24,4 @@ type element = TitreH1 of texte | TitreH2 of texte | ElementTexte of texte | Ele
 
 type corps = Corps of element * corps | CorpsElement of element
 
-type document = Document of corps * eof
+type document = Document of corps 
