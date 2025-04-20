@@ -3,6 +3,7 @@ type token =
   | H2
   | ITEM 
   | ETOILE
+  | DOUBLE_ETOILE 
   | CROCHET_GAUCHE
   | CROCHET_DROIT
   | PARENT_GAUCHE
@@ -16,6 +17,7 @@ type token =
   | H2 -> "##"
   | ITEM -> "-"
   | ETOILE -> "*"
+  | DOUBLE_ETOILE -> "**"
   | CROCHET_GAUCHE -> "["
   | CROCHET_DROIT -> "]"
   | PARENT_GAUCHE -> "("

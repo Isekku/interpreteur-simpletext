@@ -1,3 +1,11 @@
 (library
  (name interpreteur)
- (modules token ast))
+ (modules token ast lexer parser))
+
+(ocamllex
+ (modules lexer))
+(menhir
+  (modules parser)
+  (infer true)
+  (flags --dump))
+

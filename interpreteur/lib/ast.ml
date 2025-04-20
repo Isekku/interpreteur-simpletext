@@ -1,3 +1,5 @@
+
+
 type eof = EOF
 
 type mot = Mot of string
@@ -33,3 +35,52 @@ type corps =
   | CorpsElement of element
 
 type document = Document of corps 
+
+
+let rec pretty_string_of_document = function
+  | Document corps -> pretty_string_of_corps corps
+
+and pretty_string_of_corps = function
+  | Corps(element, corps) -> 
+      pretty_string_of_element element ^ "\n\n" ^ pretty_string_of_corps corps
+  | CorpsElement element -> 
+      pretty_string_of_element element
+
+and pretty_string_of_element = function
+  | TitreH1 texte -> "# " ^ pretty_string_of_texte texte
+  | TitreH2 texte -> "## " ^ pretty_string_of_texte texte
+  | ElementTexte texte -> pretty_string_of_texte texte
+  | ElementSuiteItem suite_item -> pretty_string_of_suite_item suite_item
+
+and pretty_string_of_suite_item = function
+  | SuiteItem(item, suite) -> 
+      pretty_string_of_item  item ^ "\n" ^ pretty_string_of_suite_item suite
+  | Item item -> 
+      pretty_string_of_item item
+
+and pretty_string_of_item = function
+  | SingleItem texte -> "\\item" ^ pretty_string_of_texte texte
+
+and pretty_string_of_texte = function
+  | TexteConcat(element, TexteVide) -> pretty_string_of_element_texte element
+  | TexteConcat(element, suite) -> 
+      pretty_string_of_element_texte element ^ " " ^ pretty_string_of_texte suite
+  | TexteVide -> ""
+
+and pretty_string_of_element_texte = function
+  | ElementDeTexte mot -> pretty_string_of_mot mot
+  | ElementDeTexteItalique liste -> "*" ^ pretty_string_of_liste_mot liste ^ "*"
+  | ElementDeTexteGras liste -> "**" ^ pretty_string_of_liste_mot liste ^ "**"
+  | ElementDeTexteLien(liste, mot) -> 
+      "[" ^ pretty_string_of_liste_mot liste ^ "](" ^ pretty_string_of_mot mot ^ ")"
+
+and pretty_string_of_liste_mot = function
+  | ListeMot(mot, Epsilon) -> pretty_string_of_mot mot
+  | ListeMot(mot, suite) -> 
+      pretty_string_of_mot mot ^ " " ^ pretty_string_of_liste_mot suite
+  | Epsilon -> ""
+
+and pretty_string_of_mot = function
+  | Mot str -> str
+
+
