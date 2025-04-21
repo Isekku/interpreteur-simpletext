@@ -1,6 +1,6 @@
 (library
  (name interpreteur)
- (modules token ast lexer parser))
+ (modules token ast lexer parser stToHtml))
 
 (ocamllex
  (modules lexer))
