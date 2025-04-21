@@ -2,16 +2,15 @@ open Ast
 
 let rec simpletext_to_html_document = function
   | Document corps -> 
-    "<!DOCTYPE html>
-    <html>
-      <head>
-        <title> Whatz up whatz up</title>
-      </head>
-      <body>\n
-    "
-    ^ simpletext_to_html_corps corps
-    ^ " </body>\n" ^
-    "<\\html>"
+    "<!DOCTYPE html>\n" ^
+    "<html>\n" ^
+    " <head>\n" ^
+    "   <title>Whatz up whatz up</title>\n" ^
+    " </head>\n" ^
+    "<body>\n\n"
+    ^simpletext_to_html_corps corps
+    ^ "</body>\n" ^
+    "</html>"
 
 and simpletext_to_html_corps = function
   | Corps(element, corps) ->
@@ -43,7 +42,7 @@ and simpletext_to_html_texte = function
   | TexteConcat(element, TexteVide) -> 
       simpletext_to_html_element_texte element
   | TexteConcat(element, suite) ->
-    simpletext_to_html_element_texte element ^ simpletext_to_html_texte suite
+    simpletext_to_html_element_texte element ^ " " ^ simpletext_to_html_texte suite
   | TexteVide -> ""
 
 and simpletext_to_html_element_texte = function
@@ -62,3 +61,8 @@ and simpletext_to_html_liste_mot = function
 
 and simpletext_to_html_mot = function
   | Mot mot -> mot
+
+let createHTMLpage document =
+  let out_channel = open_out "out.html" in
+  output_string out_channel (simpletext_to_html_document document);
+  close_out out_channel

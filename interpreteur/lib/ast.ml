@@ -59,7 +59,7 @@ and pretty_string_of_suite_item = function
       pretty_string_of_item item
 
 and pretty_string_of_item = function
-  | SingleItem texte -> "\\item" ^ pretty_string_of_texte texte
+  | SingleItem texte -> "\\item " ^ pretty_string_of_texte texte
 
 and pretty_string_of_texte = function
   | TexteConcat(element, TexteVide) -> pretty_string_of_element_texte element

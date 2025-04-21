@@ -5,7 +5,8 @@ let () =
   let lexbuf = Lexing.from_channel stdin in
   try
     let ast = Parser.document Lexer.main lexbuf in
-    Printf.printf "Parse:\n%s\n" (Ast.pretty_string_of_document ast)
+    StToHtml.createHTMLpage ast;
+    Printf.printf "Création de la page out.html\n"
   with
     | Parser.Error ->
         let pos = lexbuf.lex_curr_p in
