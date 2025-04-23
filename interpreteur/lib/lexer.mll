@@ -2,9 +2,10 @@
     open Parser
 }
 
-let newparaph = ['\n']['\n']
-let mot = [^'*' '#' '\\' '[' ']' '(' ')' ' ' '\n' '\t']+
 let space = [' ' '\t']+
+let newparaph = ['\n']space*['\n']
+let mot = [^'*' '#' '\\' '[' ']' '(' ')' ' ' '\n' '\t']+
+
 
 rule main = parse
     | '#'                       { H1 }
