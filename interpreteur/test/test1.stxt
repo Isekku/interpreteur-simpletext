@@ -1,7 +1,7 @@
-# Exemple de fichier SimpleText
+#  Exemple de fichier SimpleText \color{FF0000}{dans un fichier SimpleText}
 
 N’oubliez pas:
-dans un fichier SimpleText,
+\color{FF0000}{dans un fichier SimpleText},
 les retours à la ligne
 sont ignorés !
 
@@ -9,5 +9,5 @@ Pour faire un nouveau paragraphe, il faut faire un *saut* de ligne.
 Pour mettre en forme le texte, on peut utiliser :   
     
 \item du *texte en italique*,
-\item du **texte en gras**,
+\item du **texte en gras **,
 \item et des [liens hypertexte](https://fr.wikipedia.org/wiki/Hyperlien).
