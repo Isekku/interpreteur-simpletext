@@ -31,12 +31,14 @@ and simpletext_to_html_element = function
 and simpletext_to_html_suite_item = function
   | SuiteItem(item, suite) ->
       simpletext_to_html_item item ^ simpletext_to_html_suite_item suite
-  | Item item ->
+  | ItemSimple item ->
       simpletext_to_html_item item
 
 and simpletext_to_html_item = function
   | SingleItem texte ->
       " <li>" ^ simpletext_to_html_texte texte ^ "</li>\n"
+  | ItemImbrique corps ->
+      "<li>\n" ^ simpletext_to_html_corps corps ^ "</li>\n"
 
 and simpletext_to_html_texte = function
   | TexteConcat(element, TexteVide) -> 

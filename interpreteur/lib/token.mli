@@ -8,6 +8,8 @@ type token =
   | CROCHET_DROIT
   | PARENT_GAUCHE
   | PARENT_DROIT
+  | ACCOL_DROIT
+  | ACCOL_GAUCHE
   | MOT of string
   | NOUV_PARAG
   | EOF

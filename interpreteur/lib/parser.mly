@@ -2,7 +2,7 @@
     open Ast
 %}
 
-%token H1 H2 ITEM ETOILE DOUBLE_ETOILE CROCHET_GAUCHE CROCHET_DROIT PARENT_GAUCHE PARENT_DROIT NOUV_PARAG EOF
+%token H1 H2 ITEM ETOILE DOUBLE_ETOILE CROCHET_GAUCHE CROCHET_DROIT PARENT_GAUCHE PARENT_DROIT ACCOL_GAUCHE ACCOL_DROIT NOUV_PARAG EOF
 %token <string> MOT
 
 %start<Ast.document> document
@@ -28,11 +28,12 @@ element:
 
 suite_items:
     | i = item si = suite_items {SuiteItem (i,si)}
-    | i = item {Item i}
+    | i = item {ItemSimple i}
     ;
 
 item:
    | ITEM t = texte {SingleItem t}
+   | ITEM ACCOL_GAUCHE c=corps ACCOL_DROIT {ItemImbrique c}
    ;
 
 texte:

@@ -17,6 +17,8 @@ rule main = parse
     | ']'                       { CROCHET_DROIT }
     | '('                       { PARENT_GAUCHE }
     | ')'                       { PARENT_DROIT }
+    | '{'                       { ACCOL_GAUCHE }
+    | '}'                       { ACCOL_DROIT }
     | mot                       { MOT(Lexing.lexeme lexbuf)}
     | newparaph                 { NOUV_PARAG }
     | space                     { main lexbuf }  (* Cette ligne gère les espaces *)

@@ -18,19 +18,21 @@ type texte =
   | TexteConcat of elementTexte * texte 
   | TexteVide
 
-type item = SingleItem of texte
+type item = 
+  | SingleItem of texte
+  | ItemImbrique of corps
 
-type suiteItem = 
+and suiteItem = 
   | SuiteItem of item * suiteItem 
-  | Item of item
+  | ItemSimple of item
 
-type element = 
+and element = 
   | TitreH1 of texte 
   | TitreH2 of texte 
   | ElementTexte of texte 
   | ElementSuiteItem of suiteItem
 
-type corps = 
+and corps = 
   | Corps of element * corps 
   | CorpsElement of element
 
@@ -55,12 +57,12 @@ and pretty_string_of_element = function
 and pretty_string_of_suite_item = function
   | SuiteItem(item, suite) -> 
       pretty_string_of_item  item ^ "\n" ^ pretty_string_of_suite_item suite
-  | Item item -> 
+  | ItemSimple item -> 
       pretty_string_of_item item
 
 and pretty_string_of_item = function
   | SingleItem texte -> "\\item " ^ pretty_string_of_texte texte
-
+  | ItemImbrique corps -> "\\item {\n" ^ pretty_string_of_corps corps ^ "\n}"
 and pretty_string_of_texte = function
   | TexteConcat(element, TexteVide) -> pretty_string_of_element_texte element
   | TexteConcat(element, suite) -> 

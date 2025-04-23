@@ -8,6 +8,8 @@ type token =
   | CROCHET_DROIT
   | PARENT_GAUCHE
   | PARENT_DROIT
+  | ACCOL_DROIT
+  | ACCOL_GAUCHE
   | MOT of string
   | NOUV_PARAG
   | EOF
@@ -22,6 +24,8 @@ type token =
   | CROCHET_DROIT -> "]"
   | PARENT_GAUCHE -> "("
   | PARENT_DROIT -> ")"
+  | ACCOL_DROIT -> "}"
+  | ACCOL_GAUCHE -> "{"
   | MOT(m) -> m
   | NOUV_PARAG -> "\n\n"
   | EOF -> "EOF" 
