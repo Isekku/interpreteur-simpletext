@@ -8,11 +8,16 @@ type listeMot =
   | ListeMot of mot * listeMot 
   | Epsilon
 
+
+type hexa = 
+  | Code of string
+
 type elementTexte = 
   | ElementDeTexte of mot 
   | ElementDeTexteItalique of listeMot 
   | ElementDeTexteGras of listeMot
   | ElementDeTexteLien of listeMot * mot
+  | ElementDeTextColor of hexa * listeMot
 
 type texte = 
   | TexteConcat of elementTexte * texte 
@@ -73,6 +78,9 @@ and pretty_string_of_element_texte = function
   | ElementDeTexteGras liste -> "**" ^ pretty_string_of_liste_mot liste ^ "**"
   | ElementDeTexteLien(liste, mot) -> 
       "[" ^ pretty_string_of_liste_mot liste ^ "](" ^ pretty_string_of_mot mot ^ ")"
+  | ElementDeTextColor (hex,liste) -> 
+    "\\color{" ^ pretty_string_of_hex hex ^ "}{" ^pretty_string_of_liste_mot liste ^ "}"
+
 
 and pretty_string_of_liste_mot = function
   | ListeMot(mot, Epsilon) -> pretty_string_of_mot mot
@@ -82,5 +90,8 @@ and pretty_string_of_liste_mot = function
 
 and pretty_string_of_mot = function
   | Mot str -> str
+
+and pretty_string_of_hex = function 
+  | Code str -> str
 
 
