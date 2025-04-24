@@ -2,8 +2,9 @@
     open Ast
 %}
 
-%token H1 H2 ITEM ETOILE DOUBLE_ETOILE CROCHET_GAUCHE CROCHET_DROIT PARENT_GAUCHE PARENT_DROIT ACCOL_GAUCHE ACCOL_DROIT NOUV_PARAG EOF
+%token H1 H2 ITEM ETOILE DOUBLE_ETOILE CROCHET_GAUCHE CROCHET_DROIT PARENT_GAUCHE PARENT_DROIT NOUV_PARAG EOF COLOR_BALISE ACC_DROIT ACC_GAUCHE
 %token <string> MOT
+%token <string> COLOR
 
 %start<Ast.document> document
 
@@ -33,7 +34,7 @@ suite_items:
 
 item:
    | ITEM t = texte {SingleItem t}
-   | ITEM ACCOL_GAUCHE c=corps ACCOL_DROIT {ItemImbrique c}
+   | ITEM ACC_GAUCHE c=corps ACC_DROIT {ItemImbrique c}
    ;
 
 texte:
@@ -46,11 +47,16 @@ elemtexte:
     | ETOILE lm = listemots ETOILE {ElementDeTexteItalique lm}
     | DOUBLE_ETOILE lm = listemots DOUBLE_ETOILE {ElementDeTexteGras lm}
     | CROCHET_GAUCHE lm = listemots CROCHET_DROIT PARENT_GAUCHE m = mot PARENT_DROIT {ElementDeTexteLien (lm,m)}
+    | COLOR_BALISE h = hexa ACC_DROIT ACC_GAUCHE lm = listemots ACC_DROIT {ElementDeTextColor (h,lm)}
     ;
 
 listemots:
     | m = mot lm = listemots {ListeMot (m,lm)}
     | m = mot {ListeMot (m, Epsilon)}
+    ;
+
+hexa:
+    | h = COLOR {Code h}
     ;
 
 mot:

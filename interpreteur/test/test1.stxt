@@ -1,7 +1,7 @@
-# Exemple de fichier SimpleText
+#  Exemple de fichier SimpleText \color{FF0000}{dans un fichier SimpleText}
 
 N’oubliez pas:
-dans un fichier SimpleText,
+\color{FF0000}{dans un fichier SimpleText},
 les retours à la ligne
 sont ignorés !
 

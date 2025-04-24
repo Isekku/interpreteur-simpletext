@@ -54,8 +54,12 @@ and simpletext_to_html_element_texte = function
   | ElementDeTexteGras liste ->
       "<strong>" ^ simpletext_to_html_liste_mot liste ^ "</strong>"
   | ElementDeTexteLien(liste, lien) ->
-      "<a href=" ^ simpletext_to_html_mot lien ^ ">" ^ simpletext_to_html_liste_mot liste ^ "</a>"
+      "<a href=" ^ simpletext_to_html_mot lien ^ ">" ^ simpletext_to_html_liste_mot liste ^ "</a>" 
+  | ElementDeTextColor(hex,liste) ->
+      "<span style=\"color:#" ^ simpletext_to_html_hex hex ^ ";\">" ^ simpletext_to_html_liste_mot liste ^ "</span>"
   
+and simpletext_to_html_hex = function 
+    | Code hex -> hex
 and simpletext_to_html_liste_mot = function
   | ListeMot(mot, Epsilon) -> simpletext_to_html_mot mot
   | ListeMot(mot, suite) -> simpletext_to_html_mot mot ^ " " ^ simpletext_to_html_liste_mot suite 

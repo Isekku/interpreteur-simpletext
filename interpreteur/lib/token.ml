@@ -6,10 +6,12 @@ type token =
   | DOUBLE_ETOILE 
   | CROCHET_GAUCHE
   | CROCHET_DROIT
+  | ACC_GAUCHE
+  | ACC_DROIT
+  | COLOR of string
+  | COLOR_BALISE
   | PARENT_GAUCHE
   | PARENT_DROIT
-  | ACCOL_DROIT
-  | ACCOL_GAUCHE
   | MOT of string
   | NOUV_PARAG
   | EOF
@@ -24,8 +26,10 @@ type token =
   | CROCHET_DROIT -> "]"
   | PARENT_GAUCHE -> "("
   | PARENT_DROIT -> ")"
-  | ACCOL_DROIT -> "}"
-  | ACCOL_GAUCHE -> "{"
   | MOT(m) -> m
   | NOUV_PARAG -> "\n\n"
   | EOF -> "EOF" 
+  | ACC_GAUCHE -> "{"
+  | ACC_DROIT -> "}"
+  | COLOR(h) -> h
+  | COLOR_BALISE -> "Couleur"
