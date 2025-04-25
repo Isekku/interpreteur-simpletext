@@ -43,7 +43,7 @@ and corps =
 
 type document = Document of corps 
 
-
+(*
 let rec pretty_string_of_document = function
   | Document corps -> pretty_string_of_corps corps
 
@@ -95,3 +95,4 @@ and pretty_string_of_mot = function
 
 and pretty_string_of_hex = function 
   | Code str -> str
+*)

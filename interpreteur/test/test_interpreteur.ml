@@ -4,9 +4,10 @@ open Lexing
 let () =
   let lexbuf = Lexing.from_channel stdin in
   try
-    
+    (*
     let ast = Parser.document Lexer.main lexbuf in
     StToHtml.createHTMLpage ast;
+    *)
     Printf.printf "Création de la page out.html\n"
   with
     | Parser.Error ->

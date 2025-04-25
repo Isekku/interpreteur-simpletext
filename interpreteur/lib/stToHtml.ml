@@ -1,3 +1,4 @@
+(*
 open Ast
 
 let rec simpletext_to_html_document = function
@@ -72,3 +73,4 @@ let createHTMLpage document =
   let out_channel = open_out "out.html" in
   output_string out_channel (simpletext_to_html_document document);
   close_out out_channel
+*)
