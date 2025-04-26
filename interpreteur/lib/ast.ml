@@ -14,12 +14,12 @@ type hexa =
 
 type elementTexte = 
   | ElementDeTexte of mot 
-  | ElementDeTexteItalique of listeMot 
-  | ElementDeTexteGras of listeMot
-  | ElementDeTexteLien of listeMot * mot
-  | ElementDeTextColor of hexa * listeMot
+  | ElementDeTexteItalique of texte 
+  | ElementDeTexteGras of texte
+  | ElementDeTexteLien of texte * mot
+  | ElementDeTextColor of hexa * texte
 
-type texte = 
+and texte = 
   | TexteConcat of elementTexte * texte 
   | TexteVide
 
@@ -43,7 +43,6 @@ and corps =
 
 type document = Document of corps 
 
-(*
 let rec pretty_string_of_document = function
   | Document corps -> pretty_string_of_corps corps
 
@@ -76,12 +75,12 @@ and pretty_string_of_texte = function
 
 and pretty_string_of_element_texte = function
   | ElementDeTexte mot -> pretty_string_of_mot mot
-  | ElementDeTexteItalique liste -> "*" ^ pretty_string_of_liste_mot liste ^ "*"
-  | ElementDeTexteGras liste -> "**" ^ pretty_string_of_liste_mot liste ^ "**"
-  | ElementDeTexteLien(liste, mot) -> 
-      "[" ^ pretty_string_of_liste_mot liste ^ "](" ^ pretty_string_of_mot mot ^ ")"
-  | ElementDeTextColor (hex,liste) -> 
-    "\\color{" ^ pretty_string_of_hex hex ^ "}{" ^pretty_string_of_liste_mot liste ^ "}"
+  | ElementDeTexteItalique texte -> "*" ^ pretty_string_of_texte texte ^ "*"
+  | ElementDeTexteGras texte -> "**" ^ pretty_string_of_texte texte ^ "**"
+  | ElementDeTexteLien(texte, mot) -> 
+      "[" ^ pretty_string_of_texte texte ^ "](" ^ pretty_string_of_mot mot ^ ")"
+  | ElementDeTextColor (hex,texte) -> 
+    "\\color{" ^ pretty_string_of_hex hex ^ "}{" ^pretty_string_of_texte texte ^ "}"
 
 
 and pretty_string_of_liste_mot = function
@@ -95,4 +94,3 @@ and pretty_string_of_mot = function
 
 and pretty_string_of_hex = function 
   | Code str -> str
-*)

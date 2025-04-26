@@ -1,4 +1,3 @@
-(*
 open Ast
 
 let rec simpletext_to_html_document = function
@@ -50,14 +49,14 @@ and simpletext_to_html_texte = function
 
 and simpletext_to_html_element_texte = function
   | ElementDeTexte mot -> simpletext_to_html_mot mot
-  | ElementDeTexteItalique liste -> 
-      "<em>" ^ simpletext_to_html_liste_mot liste ^ "</em>"
-  | ElementDeTexteGras liste ->
-      "<strong>" ^ simpletext_to_html_liste_mot liste ^ "</strong>"
-  | ElementDeTexteLien(liste, lien) ->
-      "<a href=" ^ simpletext_to_html_mot lien ^ ">" ^ simpletext_to_html_liste_mot liste ^ "</a>" 
-  | ElementDeTextColor(hex,liste) ->
-      "<span style=\"color:#" ^ simpletext_to_html_hex hex ^ ";\">" ^ simpletext_to_html_liste_mot liste ^ "</span>"
+  | ElementDeTexteItalique texte -> 
+      "<em>" ^ simpletext_to_html_texte texte ^ "</em>"
+  | ElementDeTexteGras texte ->
+      "<strong>" ^ simpletext_to_html_texte texte ^ "</strong>"
+  | ElementDeTexteLien(texte, lien) ->
+      "<a href=" ^ simpletext_to_html_mot lien ^ ">" ^ simpletext_to_html_texte texte ^ "</a>" 
+  | ElementDeTextColor(hex,texte) ->
+      "<span style=\"color:#" ^ simpletext_to_html_hex hex ^ ";\">" ^ simpletext_to_html_texte texte ^ "</span>"
   
 and simpletext_to_html_hex = function 
     | Code hex -> hex
@@ -73,4 +72,3 @@ let createHTMLpage document =
   let out_channel = open_out "out.html" in
   output_string out_channel (simpletext_to_html_document document);
   close_out out_channel
-*)

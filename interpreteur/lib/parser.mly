@@ -42,18 +42,38 @@ texte:
     | {TexteVide}
     ;
 
-elemtexte:
-    | m = mot {ElementDeTexte m}
-    | ETOILE lm = listemots ETOILE {ElementDeTexteItalique lm}
-    | DOUBLE_ETOILE lm = listemots DOUBLE_ETOILE {ElementDeTexteGras lm}
-    | CROCHET_GAUCHE lm = listemots CROCHET_DROIT PARENT_GAUCHE m = mot PARENT_DROIT {ElementDeTexteLien (lm,m)}
-    | COLOR_BALISE h = hexa ACC_DROIT ACC_GAUCHE lm = listemots ACC_DROIT {ElementDeTextColor (h,lm)}
+texte_sans_etoile:
+    | et = elemtexte_sans_etoile t = texte_sans_etoile {TexteConcat (et, t)}
+    | {TexteVide}
     ;
 
-listemots:
-    | m = mot lm = listemots {ListeMot (m,lm)}
-    | m = mot {ListeMot (m, Epsilon)}
+texte_sans_double_etoile:
+    | et = elemtexte_sans_double_etoile t = texte_sans_double_etoile {TexteConcat (et, t)}
+    | {TexteVide}
     ;
+
+elemtexte:
+    | m = mot {ElementDeTexte m}
+    | ETOILE lm = texte_sans_etoile ETOILE {ElementDeTexteItalique lm}
+    | DOUBLE_ETOILE lm = texte_sans_double_etoile DOUBLE_ETOILE {ElementDeTexteGras lm}
+    | CROCHET_GAUCHE lm = texte CROCHET_DROIT PARENT_GAUCHE m = mot PARENT_DROIT {ElementDeTexteLien (lm,m)}
+    | COLOR_BALISE h = hexa ACC_DROIT ACC_GAUCHE lm = texte ACC_DROIT {ElementDeTextColor (h,lm)}
+    ;
+
+elemtexte_sans_etoile:
+    | m = mot {ElementDeTexte m}
+    | DOUBLE_ETOILE lm = texte_sans_double_etoile DOUBLE_ETOILE {ElementDeTexteGras lm}
+    | CROCHET_GAUCHE lm = texte CROCHET_DROIT PARENT_GAUCHE m = mot PARENT_DROIT {ElementDeTexteLien (lm,m)}
+    | COLOR_BALISE h = hexa ACC_DROIT ACC_GAUCHE lm = texte ACC_DROIT {ElementDeTextColor (h,lm)}
+    ;
+
+elemtexte_sans_double_etoile:
+    | m = mot {ElementDeTexte m}
+    | ETOILE lm = texte_sans_etoile ETOILE {ElementDeTexteItalique lm}
+    | CROCHET_GAUCHE lm = texte CROCHET_DROIT PARENT_GAUCHE m = mot PARENT_DROIT {ElementDeTexteLien (lm,m)}
+    | COLOR_BALISE h = hexa ACC_DROIT ACC_GAUCHE lm = texte ACC_DROIT {ElementDeTextColor (h,lm)}
+    ;
+
 
 hexa:
     | h = COLOR {Code h}
