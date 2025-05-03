@@ -6,6 +6,7 @@ let space = [' ' '\t']+
 let newparaph = ['\n']space*['\n']
 let mot = [^'*' '#' '\\' '[' ']' '(' ')' '{' '}' ' ' '\n' '\t']+
 let hexa = ['A'-'Z''0'-'9']['A'-'Z''0'-'9']['A'-'Z''0'-'9']['A'-'Z''0'-'9']['A'-'Z''0'-'9']['A'-'Z''0'-'9']
+let id = "\\"['a'-'z' 'A'-'Z']+
 
 
 rule main = parse
@@ -22,9 +23,13 @@ rule main = parse
     | space                     { main lexbuf }  (* Cette ligne gère les espaces *)
     | '\n'                      { main lexbuf }  (* Cette ligne gère les retours à la ligne simples *)
     | "\\color{"                { print_endline "COLOR_BALISE"; COLOR_BALISE }
-    | hexa                      { print_endline "COLOR"; COLOR (Lexing.lexeme lexbuf) }
-    | mot                       { print_endline ("MOT: " ^ Lexing.lexeme lexbuf); MOT(Lexing.lexeme lexbuf)}
     | '{'                       { print_endline "ACC_GAUCHE"; ACC_GAUCHE }
     | '}'                       { print_endline "ACC_DROIT"; ACC_DROIT }
+    | "\\begindocument"         { print_endline "BEGINDOC"; BEGINDOC}
+    | "\\enddocument"           { print_endline "ENDDOC"; ENDDOC}
+    | "\\define{"               { print_endline "MACRO "  ; MACRO} 
+    | id                        { print_endline ("ID: " ^ Lexing.lexeme lexbuf); ID(Lexing.lexeme lexbuf) }
+    | hexa                      { print_endline ("COLOR: " ^ Lexing.lexeme lexbuf); COLOR (Lexing.lexeme lexbuf) }
+    | mot                       { print_endline ("MOT: " ^ Lexing.lexeme lexbuf); MOT(Lexing.lexeme lexbuf)}
     | eof                       { print_endline "EOF"; EOF }
     | _ as c                    { failwith (Printf.sprintf "caractère non reconnu: '%c'" c) }

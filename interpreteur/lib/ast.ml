@@ -11,6 +11,7 @@ type listeMot =
 
 type hexa = 
   | Code of string
+  | MacroHexa of string
 
 type elementTexte = 
   | ElementDeTexte of mot 
@@ -18,6 +19,7 @@ type elementTexte =
   | ElementDeTexteGras of texte
   | ElementDeTexteLien of texte * mot
   | ElementDeTextColor of hexa * texte
+  | ElementDeMacro of string 
 
 and texte = 
   | TexteConcat of elementTexte * texte 
@@ -41,10 +43,29 @@ and corps =
   | Corps of element * corps 
   | CorpsElement of element
 
-type document = Document of corps 
+
+type macroContent = 
+  | MacroTexte of texte
+  | MacroHexaValue of hexa
+
+type macro = 
+  |Macro of string * macroContent
+
+type header = 
+  | HeaderMacro of macro * header
+  | HeaderVide  
+
+type document = Document of header *  corps 
 
 let rec pretty_string_of_document = function
-  | Document corps -> pretty_string_of_corps corps
+  | Document (header,corps) ->  pretty_string_of_header header ^ pretty_string_of_corps corps
+  
+and pretty_string_of_header = function 
+  | HeaderMacro (macro,header)  -> pretty_string_of_macro macro ^pretty_string_of_header header
+  | HeaderVide -> ""
+
+and pretty_string_of_macro = function
+  | Macro(str,content) -> "\\define{" ^ str ^ "}{" ^ pretty_string_of_macro_content content ^ "}"
 
 and pretty_string_of_corps = function
   | Corps(element, corps) -> 
@@ -81,6 +102,8 @@ and pretty_string_of_element_texte = function
       "[" ^ pretty_string_of_texte texte ^ "](" ^ pretty_string_of_mot mot ^ ")"
   | ElementDeTextColor (hex,texte) -> 
     "\\color{" ^ pretty_string_of_hex hex ^ "}{" ^pretty_string_of_texte texte ^ "}"
+  | ElementDeMacro(str) -> 
+    "\\ (macro) " ^str 
 
 
 and pretty_string_of_liste_mot = function
@@ -94,3 +117,8 @@ and pretty_string_of_mot = function
 
 and pretty_string_of_hex = function 
   | Code str -> str
+  | MacroHexa str -> str 
+
+and pretty_string_of_macro_content = function 
+    | MacroTexte texte -> pretty_string_of_texte texte
+    | MacroHexaValue hexa -> pretty_string_of_hex hexa

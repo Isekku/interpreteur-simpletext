@@ -3,17 +3,33 @@
 %}
 
 %token H1 H2 ITEM ETOILE DOUBLE_ETOILE CROCHET_GAUCHE CROCHET_DROIT PARENT_GAUCHE PARENT_DROIT NOUV_PARAG EOF COLOR_BALISE ACC_DROIT ACC_GAUCHE
+%token BEGINDOC ENDDOC  MACRO
 %token <string> MOT
 %token <string> COLOR
+%token <string> ID
+
 
 %start<Ast.document> document
 
 %%
 
 document:
-    | c = corps EOF { Document c}
+    | h = header BEGINDOC c = corps ENDDOC EOF { Document(h,c) }
     ;
 
+header:
+    | m = macro h = header { HeaderMacro (m, h) }
+    | { HeaderVide }
+    ;    
+
+macro:
+    | MACRO id = ID ACC_DROIT ACC_GAUCHE mc = macro_content ACC_DROIT { Macro (id, mc) }    
+    ;
+
+macro_content:
+    | h = hexa { MacroHexaValue (h)}
+    | t = texte { MacroTexte (t)}
+    ;
 
 corps:
     | e=element NOUV_PARAG c=corps { Corps(e,c)}
@@ -58,6 +74,7 @@ elemtexte:
     | DOUBLE_ETOILE lm = texte_sans_double_etoile DOUBLE_ETOILE {ElementDeTexteGras lm}
     | CROCHET_GAUCHE lm = texte CROCHET_DROIT PARENT_GAUCHE m = mot PARENT_DROIT {ElementDeTexteLien (lm,m)}
     | COLOR_BALISE h = hexa ACC_DROIT ACC_GAUCHE lm = texte ACC_DROIT {ElementDeTextColor (h,lm)}
+    | id = ID {ElementDeMacro(id)}
     ;
 
 elemtexte_sans_etoile:
@@ -65,6 +82,7 @@ elemtexte_sans_etoile:
     | DOUBLE_ETOILE lm = texte_sans_double_etoile DOUBLE_ETOILE {ElementDeTexteGras lm}
     | CROCHET_GAUCHE lm = texte CROCHET_DROIT PARENT_GAUCHE m = mot PARENT_DROIT {ElementDeTexteLien (lm,m)}
     | COLOR_BALISE h = hexa ACC_DROIT ACC_GAUCHE lm = texte ACC_DROIT {ElementDeTextColor (h,lm)}
+    | id = ID {ElementDeMacro(id)}
     ;
 
 elemtexte_sans_double_etoile:
@@ -72,11 +90,13 @@ elemtexte_sans_double_etoile:
     | ETOILE lm = texte_sans_etoile ETOILE {ElementDeTexteItalique lm}
     | CROCHET_GAUCHE lm = texte CROCHET_DROIT PARENT_GAUCHE m = mot PARENT_DROIT {ElementDeTexteLien (lm,m)}
     | COLOR_BALISE h = hexa ACC_DROIT ACC_GAUCHE lm = texte ACC_DROIT {ElementDeTextColor (h,lm)}
+    | id = ID {ElementDeMacro(id)}
     ;
 
 
 hexa:
     | h = COLOR {Code h}
+    | id = ID {MacroHexa id}
     ;
 
 mot:
