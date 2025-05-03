@@ -43,7 +43,13 @@ and corps =
   | Corps of element * corps 
   | CorpsElement of element
 
-type macro = Macro of string * texte  
+
+type macroContent = 
+  | MacroTexte of texte
+  | MacroHexaValue of hexa
+
+type macro = 
+  |Macro of string * macroContent
 
 type header = 
   | HeaderMacro of macro * header
@@ -59,7 +65,7 @@ and pretty_string_of_header = function
   | HeaderVide -> ""
 
 and pretty_string_of_macro = function
-  | Macro(str,texte) -> "\\define{" ^ str ^ "}{" ^ pretty_string_of_texte texte ^ "}"
+  | Macro(str,content) -> "\\define{" ^ str ^ "}{" ^ pretty_string_of_macro_content content ^ "}"
 
 and pretty_string_of_corps = function
   | Corps(element, corps) -> 
@@ -112,3 +118,7 @@ and pretty_string_of_mot = function
 and pretty_string_of_hex = function 
   | Code str -> str
   | MacroHexa str -> str 
+
+and pretty_string_of_macro_content = function 
+    | MacroTexte texte -> pretty_string_of_texte texte
+    | MacroHexaValue hexa -> pretty_string_of_hex hexa

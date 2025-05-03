@@ -6,7 +6,7 @@ let space = [' ' '\t']+
 let newparaph = ['\n']space*['\n']
 let mot = [^'*' '#' '\\' '[' ']' '(' ')' '{' '}' ' ' '\n' '\t']+
 let hexa = ['A'-'Z''0'-'9']['A'-'Z''0'-'9']['A'-'Z''0'-'9']['A'-'Z''0'-'9']['A'-'Z''0'-'9']['A'-'Z''0'-'9']
-let id = "\\"['a'-'z' 'A'-'Z' '0'-'9']+
+let id = "\\"['a'-'z' 'A'-'Z']+
 
 
 rule main = parse
@@ -29,7 +29,7 @@ rule main = parse
     | "\\enddocument"           { print_endline "ENDDOC"; ENDDOC}
     | "\\define{"               { print_endline "MACRO "  ; MACRO} 
     | id                        { print_endline ("ID: " ^ Lexing.lexeme lexbuf); ID(Lexing.lexeme lexbuf) }
-    | hexa                      { print_endline "COLOR"; COLOR (Lexing.lexeme lexbuf) }
+    | hexa                      { print_endline ("COLOR: " ^ Lexing.lexeme lexbuf); COLOR (Lexing.lexeme lexbuf) }
     | mot                       { print_endline ("MOT: " ^ Lexing.lexeme lexbuf); MOT(Lexing.lexeme lexbuf)}
     | eof                       { print_endline "EOF"; EOF }
     | _ as c                    { failwith (Printf.sprintf "caractère non reconnu: '%c'" c) }

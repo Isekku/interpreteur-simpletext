@@ -4,20 +4,19 @@ open Ast
 let macro_table = Hashtbl.create 10
 
 (* Fonction pour enregistrer une macro dans la table *)
-let register_macro id texte =
+let register_macro id content =
   if Hashtbl.mem macro_table id then
     failwith (Printf.sprintf "Erreur: La macro '%s' est définie plusieurs fois" id)
   else
-    Hashtbl.add macro_table id texte
-
+    Hashtbl.add macro_table id content
 
 let build_macro_table header =
   Hashtbl.clear macro_table; 
   
   let rec process_header = function
     | HeaderVide -> ()
-    | HeaderMacro(Macro(id, texte), suite) ->
-        register_macro id texte;
+    | HeaderMacro(Macro(id, content), suite) ->
+        register_macro id content;
         process_header suite
   in
   
@@ -92,17 +91,11 @@ and simpletext_to_html_element_texte = function
   | ElementDeMacro(id) ->
     (* Récupérer le contenu de la macro et le convertir en HTML *)
     let macro_content = get_macro_content id in
-    simpletext_to_html_texte macro_content
+    simpletext_to_html_macro_content macro_content
   
   and simpletext_to_html_hex = function
   | Code hex -> hex
-  | MacroHexa id -> 
-      (* Récupérer la macro qui devrait contenir un code hexadécimal *)
-      let macro_content = get_macro_content id in
-      (* Extraire le code hexadécimal de la macro *)
-      match macro_content with
-      | TexteConcat(ElementDeTexte(Mot hex), TexteVide) -> hex
-      | _ -> failwith (Printf.sprintf "Erreur: La macro '%s' n'est pas un code hexadécimal valide" id)
+  | MacroHexa id -> simpletext_to_html_macro_content(get_macro_content id )
 and simpletext_to_html_liste_mot = function
   | ListeMot(mot, Epsilon) -> simpletext_to_html_mot mot
   | ListeMot(mot, suite) -> simpletext_to_html_mot mot ^ " " ^ simpletext_to_html_liste_mot suite 
@@ -110,6 +103,11 @@ and simpletext_to_html_liste_mot = function
 
 and simpletext_to_html_mot = function
   | Mot mot -> mot
+
+
+and simpletext_to_html_macro_content = function 
+    | MacroTexte texte -> simpletext_to_html_texte texte
+    | MacroHexaValue hexa -> simpletext_to_html_hex hexa
 
 let createHTMLpage document =
   let out_channel = open_out "out.html" in

@@ -20,10 +20,15 @@ document:
 header:
     | m = macro h = header { HeaderMacro (m, h) }
     | { HeaderVide }
-    ;
+    ;    
 
 macro:
-    |  MACRO id = ID ACC_DROIT ACC_GAUCHE t = texte ACC_DROIT { Macro (id, t) }
+    | MACRO id = ID ACC_DROIT ACC_GAUCHE mc = macro_content ACC_DROIT { Macro (id, mc) }    
+    ;
+
+macro_content:
+    | h = hexa { MacroHexaValue (h)}
+    | t = texte { MacroTexte (t)}
     ;
 
 corps:
@@ -91,7 +96,7 @@ elemtexte_sans_double_etoile:
 
 hexa:
     | h = COLOR {Code h}
-    | id = ID { MacroHexa id }
+    | id = ID {MacroHexa id}
     ;
 
 mot:
