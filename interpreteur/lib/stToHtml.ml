@@ -1,11 +1,43 @@
 open Ast
 
+(* Table de hachage pour stocker les macros *)
+let macro_table = Hashtbl.create 10
+
+(* Fonction pour enregistrer une macro dans la table *)
+let register_macro id texte =
+  if Hashtbl.mem macro_table id then
+    failwith (Printf.sprintf "Erreur: La macro '%s' est définie plusieurs fois" id)
+  else
+    Hashtbl.add macro_table id texte
+
+
+let build_macro_table header =
+  Hashtbl.clear macro_table; 
+  
+  let rec process_header = function
+    | HeaderVide -> ()
+    | HeaderMacro(Macro(id, texte), suite) ->
+        register_macro id texte;
+        process_header suite
+  in
+  
+  process_header header
+
+(* Fonction pour obtenir le contenu d'une macro *)
+let get_macro_content id =
+  try
+    Hashtbl.find macro_table id
+  with Not_found ->
+    failwith (Printf.sprintf "Erreur: La macro '%s' est utilisée mais n'est pas définie" id)
+
+
 let rec simpletext_to_html_document = function
-  | Document corps -> 
+  | Document (header,corps) ->
+    build_macro_table header; 
     "<!DOCTYPE html>\n" ^
     "<html>\n" ^
     " <head>\n" ^
-    "   <title>Whatz up whatz up</title>\n" ^
+    "   <title>Test</title>\n" ^
     " </head>\n" ^
     "<body>\n\n"
     ^simpletext_to_html_corps corps
@@ -57,9 +89,20 @@ and simpletext_to_html_element_texte = function
       "<a href=" ^ simpletext_to_html_mot lien ^ ">" ^ simpletext_to_html_texte texte ^ "</a>" 
   | ElementDeTextColor(hex,texte) ->
       "<span style=\"color:#" ^ simpletext_to_html_hex hex ^ ";\">" ^ simpletext_to_html_texte texte ^ "</span>"
+  | ElementDeMacro(id) ->
+    (* Récupérer le contenu de la macro et le convertir en HTML *)
+    let macro_content = get_macro_content id in
+    simpletext_to_html_texte macro_content
   
-and simpletext_to_html_hex = function 
-    | Code hex -> hex
+  and simpletext_to_html_hex = function
+  | Code hex -> hex
+  | MacroHexa id -> 
+      (* Récupérer la macro qui devrait contenir un code hexadécimal *)
+      let macro_content = get_macro_content id in
+      (* Extraire le code hexadécimal de la macro *)
+      match macro_content with
+      | TexteConcat(ElementDeTexte(Mot hex), TexteVide) -> hex
+      | _ -> failwith (Printf.sprintf "Erreur: La macro '%s' n'est pas un code hexadécimal valide" id)
 and simpletext_to_html_liste_mot = function
   | ListeMot(mot, Epsilon) -> simpletext_to_html_mot mot
   | ListeMot(mot, suite) -> simpletext_to_html_mot mot ^ " " ^ simpletext_to_html_liste_mot suite 

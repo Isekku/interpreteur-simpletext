@@ -14,6 +14,10 @@ type token =
   | PARENT_DROIT
   | MOT of string
   | NOUV_PARAG
+  | BEGINDOC
+  | ENDDOC
+  | MACRO
+  | ID of string 
   | EOF
 
 val to_string : token -> string

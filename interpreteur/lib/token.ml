@@ -14,6 +14,10 @@ type token =
   | PARENT_DROIT
   | MOT of string
   | NOUV_PARAG
+  | BEGINDOC
+  | ENDDOC
+  | MACRO
+  | ID of string 
   | EOF
 
   let to_string = function
@@ -29,6 +33,10 @@ type token =
   | MOT(m) -> m
   | NOUV_PARAG -> "\n\n"
   | EOF -> "EOF" 
+  | BEGINDOC -> "BEGINDOC"
+  | ENDDOC -> "ENDDOC"
+  | ID(s) -> s
+  | MACRO -> "MACRO"
   | ACC_GAUCHE -> "{"
   | ACC_DROIT -> "}"
   | COLOR(h) -> h
