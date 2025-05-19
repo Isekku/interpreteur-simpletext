@@ -18,6 +18,7 @@ type token =
   | ENDDOC
   | MACRO
   | ID of string 
+  | IDHEXA of string*string
   | EOF
 
   let to_string = function
@@ -36,6 +37,7 @@ type token =
   | BEGINDOC -> "BEGINDOC"
   | ENDDOC -> "ENDDOC"
   | ID(s) -> s
+  | IDHEXA(s1,s2) -> s1^" : "^s2
   | MACRO -> "MACRO"
   | ACC_GAUCHE -> "{"
   | ACC_DROIT -> "}"

@@ -7,6 +7,7 @@
 %token <string> MOT
 %token <string> COLOR
 %token <string> ID
+%token <string*string> IDHEXA 
 
 
 %start<Ast.document> document
@@ -23,12 +24,8 @@ header:
     ;    
 
 macro:
-    | MACRO id = ID ACC_DROIT ACC_GAUCHE mc = macro_content ACC_DROIT { Macro (id, mc) }    
-    ;
-
-macro_content:
-    | h = hexa { MacroHexaValue (h)}
-    | t = texte { MacroTexte (t)}
+    | MACRO idhexa = IDHEXA { let (id,hexa) = idhexa in MacroHex (id, Code hexa)}
+    | MACRO id = ID ACC_DROIT ACC_GAUCHE mc=texte ACC_DROIT { Macro (id, mc) }  
     ;
 
 corps:
@@ -74,6 +71,7 @@ elemtexte:
     | DOUBLE_ETOILE lm = texte_sans_double_etoile DOUBLE_ETOILE {ElementDeTexteGras lm}
     | CROCHET_GAUCHE lm = texte CROCHET_DROIT PARENT_GAUCHE m = mot PARENT_DROIT {ElementDeTexteLien (lm,m)}
     | COLOR_BALISE h = hexa ACC_DROIT ACC_GAUCHE lm = texte ACC_DROIT {ElementDeTextColor (h,lm)}
+    | COLOR_BALISE id = ID ACC_DROIT ACC_GAUCHE lm = texte ACC_DROIT {ElementDeTextColor (CodeID (id),lm)}    
     | id = ID {ElementDeMacro(id)}
     ;
 
@@ -82,6 +80,7 @@ elemtexte_sans_etoile:
     | DOUBLE_ETOILE lm = texte_sans_double_etoile DOUBLE_ETOILE {ElementDeTexteGras lm}
     | CROCHET_GAUCHE lm = texte CROCHET_DROIT PARENT_GAUCHE m = mot PARENT_DROIT {ElementDeTexteLien (lm,m)}
     | COLOR_BALISE h = hexa ACC_DROIT ACC_GAUCHE lm = texte ACC_DROIT {ElementDeTextColor (h,lm)}
+    | COLOR_BALISE id = ID ACC_DROIT ACC_GAUCHE lm = texte ACC_DROIT {ElementDeTextColor (CodeID (id),lm)}    
     | id = ID {ElementDeMacro(id)}
     ;
 
@@ -90,13 +89,13 @@ elemtexte_sans_double_etoile:
     | ETOILE lm = texte_sans_etoile ETOILE {ElementDeTexteItalique lm}
     | CROCHET_GAUCHE lm = texte CROCHET_DROIT PARENT_GAUCHE m = mot PARENT_DROIT {ElementDeTexteLien (lm,m)}
     | COLOR_BALISE h = hexa ACC_DROIT ACC_GAUCHE lm = texte ACC_DROIT {ElementDeTextColor (h,lm)}
+    | COLOR_BALISE id = ID ACC_DROIT ACC_GAUCHE lm = texte ACC_DROIT {ElementDeTextColor (Code(id),lm)}
     | id = ID {ElementDeMacro(id)}
     ;
 
 
 hexa:
     | h = COLOR {Code h}
-    | id = ID {MacroHexa id}
     ;
 
 mot:

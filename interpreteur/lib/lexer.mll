@@ -28,6 +28,7 @@ rule main = parse
     | "\\begindocument"         { print_endline "BEGINDOC"; BEGINDOC}
     | "\\enddocument"           { print_endline "ENDDOC"; ENDDOC}
     | "\\define{"               { print_endline "MACRO "  ; MACRO} 
+    | (id as id_val) "}{" (hexa as hexa_val) "}" {print_endline ("IDHEXA: " ^ id_val ^ " " ^ hexa_val);IDHEXA(id_val,hexa_val);}
     | id                        { print_endline ("ID: " ^ Lexing.lexeme lexbuf); ID(Lexing.lexeme lexbuf) }
     | hexa                      { print_endline ("COLOR: " ^ Lexing.lexeme lexbuf); COLOR (Lexing.lexeme lexbuf) }
     | mot                       { print_endline ("MOT: " ^ Lexing.lexeme lexbuf); MOT(Lexing.lexeme lexbuf)}
