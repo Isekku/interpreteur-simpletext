@@ -2,8 +2,8 @@
 \define{\departement}{Informatique}
 \define{\rouge}{FF0000}
 \define{\bleu}{0000FF}
-
 \begindocument
+
 # Projet à l'\universite
 
 Ce projet est réalisé dans le cadre du cours de Grammaires et Analyse Syntaxique 
@@ -12,6 +12,7 @@ en L3 \departement à l'\universite.
 ## Utilisation des macros
 
 Les macros permettent de:
+
 \item Définir des raccourcis pour du texte répétitif
 \item Stocker des codes couleur: \color{\rouge}{texte en rouge} et \color{\bleu}{texte en bleu}
 \item Maintenir une cohérence dans le document

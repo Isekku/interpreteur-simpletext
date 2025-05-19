@@ -1,12 +1,23 @@
 \begindocument
 
-\item Un item simple.
-\item {
-    Et un item complexe.
-    Il contient :
-    \item des paragraphes,
-    \item et des sous - items.
-}
-\item Un autre item simple.
+# Items imbriqués
 
+Les items peuvent contenir des sous-éléments:
+
+\item Un item simple
+\item {
+Un item complexe qui contient:
+
+\item Son propre texte
+\item {
+Et même des sous-items imbriqués
+
+\item Qui peuvent aller plusieurs niveaux de profondeur
+}
+\item Avec plusieurs éléments au même niveau
+}
+\item Un dernier item simple
+
+## Avantages
+Cette fonctionnalité permet de créer des structures hiérarchiques complexes.
 \enddocument

@@ -4,8 +4,8 @@
 \define{\rouge}{FF0000}
 \define{\vert}{00FF00}
 \define{\bleu}{0000FF}
-
 \begindocument
+
 # Le projet \projet
 
 Ce document montre toutes les fonctionnalités du langage \projet.
@@ -19,13 +19,16 @@ On peut créer des [liens hypertexte](https://example.com).
 Le texte peut être en \color{\rouge}{rouge}, en \color{\vert}{vert} ou en \color{\bleu}{bleu}.
 
 ## Listes
+
 \item Premier élément simple
 \item {
 Élément complexe avec plusieurs paragraphes.
 
 Voici le deuxième paragraphe.
+
 \item {
 Sous-élément imbriqué
+
 \item Sous-sous-élément
 }
 \item Autre sous-élément
