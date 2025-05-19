@@ -18,6 +18,7 @@ type token =
   | ENDDOC
   | MACRO
   | ID of string 
+  | IDHEXA of string*string 
   | EOF
 
 val to_string : token -> string
