@@ -105,7 +105,7 @@ and simpletext_to_html_liste_mot = function
 and simpletext_to_html_mot = function
   | Mot mot -> mot
 
-let createHTMLpage document =
-  let out_channel = open_out "out.html" in
+let createHTMLpage document filepath =
+  let out_channel = open_out (filepath ^ ".html") in
   output_string out_channel (simpletext_to_html_document document);
   close_out out_channel

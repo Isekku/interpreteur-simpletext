@@ -1,0 +1,14 @@
+\define{\important}{**Important**}
+\define{\rouge}{FF0000}
+\begindocument
+
+# Formatage combiné
+
+Dans SimpleText, on peut combiner différents styles:
+
+\item Du texte *en italique qui contient du **gras***
+\item Du texte **en gras avec un [lien](https://example.com)**
+\item Du texte \color{\rouge}{en rouge avec du *italique* et du \important}
+
+Cette combinaison de styles rend le document plus \important!
+\enddocument
