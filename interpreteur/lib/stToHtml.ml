@@ -109,7 +109,7 @@ and simpletext_to_html_macro_content = function
     | MacroTexte texte -> simpletext_to_html_texte texte
     | MacroHexaValue hexa -> simpletext_to_html_hex hexa
 
-let createHTMLpage document =
-  let out_channel = open_out "out.html" in
+let createHTMLpage document filepath =
+  let out_channel = open_out (filepath ^ ".html") in
   output_string out_channel (simpletext_to_html_document document);
   close_out out_channel

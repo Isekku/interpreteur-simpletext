@@ -1,0 +1,14 @@
+\begindocument
+# Document SimpleText de base
+
+Ceci est un document SimpleText contenant des éléments de *formatage* de **base**.
+
+Voici une liste de fonctionnalités:
+\item Du texte *en italique*
+\item Du texte **en gras**
+\item Des [liens hypertexte](https://fr.wikipedia.org/wiki/Hyperlien)
+\item Du texte en \color{FF0000}{rouge} et en \color{0000FF}{bleu}
+
+## Conclusion
+SimpleText est un langage simple mais puissant!
+\enddocument
