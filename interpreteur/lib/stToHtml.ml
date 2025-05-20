@@ -3,37 +3,6 @@ open Ast
 (* Table de hachage pour stocker les macros *)
 let macro_table = Hashtbl.create 10
 
-(* Fonction pour enregistrer une macro dans la table *)
-let register_macro macro =
-  let (cle, value) = match macro with
-    |Macro(s, t) -> (s, pretty_string_of_texte t)
-    |MacroHex(s, h) -> (s, pretty_string_of_hex h)
-  in
-  if Hashtbl.mem macro_table cle then
-    failwith (Printf.sprintf "Erreur: La macro '%s' est définie plusieurs fois" cle)
-  else
-    Hashtbl.add macro_table cle value
-
-let build_macro_table header =
-  Hashtbl.clear macro_table; 
-  
-  let rec process_header = function
-    | HeaderVide -> ()
-    | HeaderMacro(macro, suite)-> 
-      register_macro macro;
-        process_header suite
-  in
-  
-  process_header header
-
-(* Fonction pour obtenir le contenu d'une macro *)
-let get_macro_content id =
-  try
-    Hashtbl.find macro_table id
-  with Not_found ->
-    failwith (Printf.sprintf "Erreur: La macro '%s' est utilisée mais n'est pas définie" id)
-
-
 let rec simpletext_to_html_document = function
   | Document (header,corps) ->
     build_macro_table header; 
@@ -105,7 +74,37 @@ and simpletext_to_html_liste_mot = function
 and simpletext_to_html_mot = function
   | Mot mot -> mot
 
-let createHTMLpage document filepath =
+and createHTMLpage document filepath =
   let out_channel = open_out (filepath ^ ".html") in
   output_string out_channel (simpletext_to_html_document document);
   close_out out_channel
+
+  (* Fonction pour enregistrer une macro dans la table *)
+and register_macro macro =
+  let (cle, value) = match macro with
+    |Macro(s, t) -> (s, simpletext_to_html_texte t)
+    |MacroHex(s, h) -> (s, simpletext_to_html_hex h)
+  in
+  if Hashtbl.mem macro_table cle then
+    failwith (Printf.sprintf "Erreur: La macro '%s' est définie plusieurs fois" cle)
+  else
+    Hashtbl.add macro_table cle value
+
+and build_macro_table header =
+  Hashtbl.clear macro_table; 
+  
+  let rec process_header = function
+    | HeaderVide -> ()
+    | HeaderMacro(macro, suite)-> 
+      register_macro macro;
+        process_header suite
+  in
+  
+  process_header header
+
+(* Fonction pour obtenir le contenu d'une macro *)
+and get_macro_content id =
+  try
+    Hashtbl.find macro_table id
+  with Not_found ->
+    failwith (Printf.sprintf "Erreur: La macro '%s' est utilisée mais n'est pas définie" id)
